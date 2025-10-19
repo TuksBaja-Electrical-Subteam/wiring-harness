@@ -1,0 +1,12 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 2 x 0.25 mm² shielded	1	m	Power Bus
+2	Cable, 3 x 0.25 mm² shielded	2	m	RL WS, RR WS
+3	Cable, 4 x 0.25 mm² shielded	1	m	D
+4	Cable, 6 x 0.25 mm² shielded	1	m	R WS
+5	Connector, DTM-03, female, 3 pins	2		RL Wheel Speed, RR Wheel Speed
+6	Connector, DTM-04, female, 4 pins	1		Display
+7	Connector, DTM-06, female, 6 pins	1		Rear Wheel Speed F
+8	Connector, DTM-06, male, 6 pins	1		Rear Wheel Speed M
+9	Connector, O Ring Connector, 1 pins	1		Battery +
+10	Connector, O Ring connector, 1 pins	3		Battery -, Brake Light +, Brake Light -
+11	Connector, crimp ferrule (to PCB), 0.5mm2, OG	12		

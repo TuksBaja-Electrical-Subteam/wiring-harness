@@ -1,0 +1,111 @@
+connectors:
+  RR Wheel Speed:
+    type: DTM-03
+    subtype: female
+    pinlabels: [VCC, GND, SIGNAL]
+  RL Wheel Speed:
+    type: DTM-03
+    subtype: female
+    pinlabels: [VCC, GND, SIGNAL]
+  Rear Wheel Speed F:
+    type: DTM-06
+    subtype: female
+    pinlabels: [RL_VCC, RL_GND, RL_SIGNAL, RR_VCC, RR_GND, RR_SIGNAL]
+  Rear Wheel Speed M:
+    type: DTM-06
+    subtype: male
+    pinlabels: [RL_VCC, RL_GND, RL_SIGNAL, RR_VCC, RR_GND, RR_SIGNAL]
+  F1:
+    style: simple
+    type: crimp ferrule (to PCB)
+    subtype: 0.5mm2
+    color: OG
+  Battery +:
+    type: O Ring Connector
+    pinlabels: [VCC]
+    image:
+      src: "ring-connector.png"
+      width: 64
+  Battery -:
+    type: O Ring connector
+    pinlabels: [GND]
+    image:
+      src: "ring-connector.png"
+      width: 64
+  Brake Light +:
+    type: O Ring connector
+    pinlabels: [VCC]
+    image:
+      src: "ring-connector.png"
+      width: 64
+  Brake Light -:
+    type: O Ring connector
+    pinlabels: [GND]
+    image:
+      src: "ring-connector.png"
+      width: 64
+  Display:
+    type: DTM-04
+    subtype: female
+    pinlabels: [VCC, GND, SCK, SDI]
+
+cables:
+  Power Bus:
+    gauge: 0.25 mm2
+    length: 1
+    color_code: DIN
+    wirecount: 2
+    shield: true
+  RL WS:
+    gauge: 0.25 mm2
+    length: 1
+    color_code: DIN
+    wirecount: 3
+    shield: true
+  RR WS:
+    gauge: 0.25 mm2
+    length: 1
+    color_code: DIN
+    wirecount: 3
+    shield: true
+  R WS:
+    gauge: 0.25 mm2
+    length: 1
+    color_code: DIN
+    wirecount: 6
+    shield: true
+  D:
+    gauge: 0.25 mm2
+    length: 1
+    color_code: DIN
+    wirecount: 4
+    shield: true
+
+connections:
+  - - RR Wheel Speed: [1, 2, 3]
+    - RR WS: [1, 2, 3]
+    - Rear Wheel Speed F: [1, 2, 3]
+  - - RL Wheel Speed: [1, 2, 3]
+    - RL WS: [1, 2, 3]
+    - Rear Wheel Speed F: [4, 5, 6]
+  - - Rear Wheel Speed F: [1-3]
+    - <=>
+    - Rear Wheel Speed M: [1-3]
+  - - Rear Wheel Speed M: [1-6]
+    - R WS: [1-6]
+    - F1.
+  - - Battery +: [1]
+    - Power Bus: [1]
+    - F1.
+  - - Battery -: [1]
+    - Power Bus: [2]
+    - F1.
+  - - Battery +: [1]
+    - Power Bus: [1]
+    - Brake Light +: [1]
+  - - Battery -: [1]
+    - Power Bus: [2]
+    - Brake Light -: [1]
+  - - Display: [1-4]
+    - D: [1-4]
+    - F1.
